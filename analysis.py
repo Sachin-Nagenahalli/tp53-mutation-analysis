@@ -1,11 +1,18 @@
 import pandas as pd
 
-df = pd.read_csv(
-    "data/raw/brca_tcga_pan_can_atlas_2018/data_mutations.txt",
-    sep="\t",
-    low_memory=False
-)
+file_path = "data/raw/brca_tcga_pan_can_atlas_2018/data_mutations.txt"
 
-print(df.head())
-print(df.columns)
-print(df.shape)
+df = pd.read_csv(file_path, sep="\t", low_memory=False)
+
+tp53 = df[df["Hugo_Symbol"] == "TP53"]
+
+# Unique patients in the dataset
+total_patients = df["Tumor_Sample_Barcode"].nunique()
+
+# Patients with TP53 mutation
+tp53_patients = tp53["Tumor_Sample_Barcode"].nunique()
+
+
+
+print("Total Patients:", total_patients)
+print("Patients with TP53 mutation:", tp53_patients)
