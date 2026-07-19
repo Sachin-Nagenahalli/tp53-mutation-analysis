@@ -12,7 +12,11 @@ total_patients = df["Tumor_Sample_Barcode"].nunique()
 # Patients with TP53 mutation
 tp53_patients = tp53["Tumor_Sample_Barcode"].nunique()
 
-
+frequency = (tp53_patients / total_patients) * 100
 
 print("Total Patients:", total_patients)
 print("Patients with TP53 mutation:", tp53_patients)
+print(f"TP53 Mutation Frequency: {frequency:.2f}%")
+
+print("\nMutation Types:")
+print(tp53["Variant_Classification"].value_counts())
